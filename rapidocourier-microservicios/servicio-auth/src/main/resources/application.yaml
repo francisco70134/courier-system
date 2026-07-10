@@ -1,0 +1,36 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: servicio-auth
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rapidocourier_auth_db
+    username: postgres
+    password: admin
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  cloud:
+    config:
+      enabled: false
+
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+jwt:
+  secret: "ESTE_ES_UN_SECRETO_TEMPORAL_PARA_DESARROLLO_DE_RAPIDOCOURIER_2026_MUY_LARGO"
+  expiration-ms: 86400000

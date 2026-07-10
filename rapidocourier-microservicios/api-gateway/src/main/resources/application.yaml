@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: servicio-auth
+              uri: lb://SERVICIO-AUTH
+              predicates:
+                - Path=/api/v1/auth/**
+
+            - id: servicio-clientes
+              uri: lb://SERVICIO-CLIENTES
+              predicates:
+                - Path=/api/v1/clientes/**
+
+            - id: servicio-catalogo
+              uri: lb://SERVICIO-CATALOGO
+              predicates:
+                - Path=/api/v1/categorias/**
+
+            - id: servicio-paquetes
+              uri: lb://SERVICIO-PAQUETES
+              predicates:
+                - Path=/api/v1/paquetes/**
+              filters:
+                - AddRequestHeader=X-Gateway-Service, paquetes
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

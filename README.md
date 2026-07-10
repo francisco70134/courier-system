@@ -151,7 +151,7 @@ Puerto:
 8080
 ```
 
-El frontend consumirá las APIs mediante este gateway.
+El frontend consumirá las APIs mediante este gateway check.
 
 ---
 
