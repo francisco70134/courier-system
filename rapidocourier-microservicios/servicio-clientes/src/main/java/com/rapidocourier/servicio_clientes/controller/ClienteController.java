@@ -50,13 +50,4 @@ public class ClienteController {
         );
     }
 
-    /*para pruebas*/
-
-    @Value("${mensaje.prueba}")
-    private String mensajePrueba;
-
-    @GetMapping("/config-test")
-    public String configTest() {
-        return mensajePrueba;
-    }
 }
