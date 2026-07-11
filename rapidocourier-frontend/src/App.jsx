@@ -4,6 +4,7 @@ import { Login } from "./pages/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { DashboardLayout } from "./components/DashboardLayout";
 import { Categorias } from "./pages/dashboard/Categorias";
+import { Paquetes } from "./pages/dashboard/Paquetes";
 
 function App() {
   return (
@@ -17,11 +18,14 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard/categorias" element={<Categorias />} />
+              
 
               <Route
                 path="/dashboard"
                 element={<Navigate to="/dashboard/categorias" replace />}
               />
+
+              <Route path="/dashboard/paquetes" element={<Paquetes />} />
             </Route>
           </Route>
 

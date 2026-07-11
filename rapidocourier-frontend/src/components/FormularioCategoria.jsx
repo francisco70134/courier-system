@@ -13,7 +13,7 @@ export const FormularioCategoria = ({ onSuccess, onCancel }) => {
 
     try {
       await api.post("/api/v1/categorias", { nombre, descripcion });
-      toast.success("Categoría creada exitosamente"); // Alerta bonita
+      toast.success("Categoría creada exitosamente");
       setNombre("");
       setDescripcion("");
       if (onSuccess) onSuccess();

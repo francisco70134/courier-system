@@ -76,17 +76,13 @@ public class PaqueteController {
 
     @GetMapping("/filtro")
     public ResponseEntity<ApiResponse<List<PaqueteResponse>>> filtrar(
-            @RequestParam String sucursal,
+            @RequestParam(required = false) String sucursal,
             @RequestParam(required = false) String estado
     ) {
-
         return ResponseEntity.ok(
                 ApiResponse.success(
                         "Resultados encontrados",
-                        paqueteService.filtrar(
-                                sucursal,
-                                estado
-                        )
+                        paqueteService.filtrar(sucursal, estado)
                 )
         );
     }
