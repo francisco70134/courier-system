@@ -9,16 +9,24 @@ export const FormularioCategoria = ({ onSuccess, onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setIsSubmitting(true);
 
     try {
-      await api.post("/api/v1/categorias", { nombre, descripcion });
+      await api.post("/api/v1/categorias", {
+        nombre,
+        descripcion,
+      });
+
       toast.success("Categoría creada exitosamente");
+
       setNombre("");
       setDescripcion("");
+
       if (onSuccess) onSuccess();
     } catch (error) {
       console.error(error);
+
       toast.error("Ocurrió un error al crear la categoría");
     } finally {
       setIsSubmitting(false);
@@ -26,47 +34,128 @@ export const FormularioCategoria = ({ onSuccess, onCancel }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      className="
+      space-y-6
+      "
+    >
+      {/* NOMBRE */}
+
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1">
-          Nombre
+        <label
+          className="
+          block
+          text-xs
+          uppercase
+          font-bold
+          text-slate-500
+          mb-2
+          "
+        >
+          Nombre de categoría
         </label>
+
         <input
           type="text"
           required
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all"
           placeholder="Ej. Documentos"
+          className="
+          w-full
+          border
+          border-slate-300
+          px-4
+          py-3
+          text-sm
+          bg-white
+          outline-none
+          focus:border-blue-700
+          "
         />
       </div>
 
+      {/* DESCRIPCION */}
+
       <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-1">
+        <label
+          className="
+          block
+          text-xs
+          uppercase
+          font-bold
+          text-slate-500
+          mb-2
+          "
+        >
           Descripción
         </label>
+
         <textarea
           required
-          rows="3"
+          rows="4"
           value={descripcion}
           onChange={(e) => setDescripcion(e.target.value)}
-          className="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition-all resize-none"
-          placeholder="Ej. Documentos legales..."
-        ></textarea>
+          placeholder="Ej. Documentos legales, contratos, archivos importantes..."
+          className="
+          w-full
+          border
+          border-slate-300
+          px-4
+          py-3
+          text-sm
+          bg-white
+          outline-none
+          resize-none
+          focus:border-blue-700
+          "
+        />
       </div>
 
-      <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+      {/* BOTONES */}
+
+      <div
+        className="
+        flex
+        justify-end
+        gap-3
+        border-t
+        border-slate-200
+        pt-5
+        "
+      >
         <button
           type="button"
           onClick={onCancel}
-          className="px-5 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition-colors"
+          className="
+          px-5
+          py-2.5
+          border
+          border-slate-300
+          text-slate-600
+          text-sm
+          hover:bg-slate-100
+          transition
+          "
         >
           Cancelar
         </button>
+
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-5 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md disabled:opacity-50"
+          className="
+          px-6
+          py-2.5
+          bg-blue-700
+          text-white
+          text-sm
+          font-semibold
+          hover:bg-blue-800
+          disabled:opacity-50
+          transition
+          "
         >
           {isSubmitting ? "Guardando..." : "Guardar Categoría"}
         </button>

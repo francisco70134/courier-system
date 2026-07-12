@@ -16,6 +16,10 @@
     outline-offset: 2px;
   }
 }
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
 
 .hero {
   position: relative;

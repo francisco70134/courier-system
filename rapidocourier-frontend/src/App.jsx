@@ -6,10 +6,11 @@ import { DashboardLayout } from "./components/DashboardLayout";
 import { Categorias } from "./pages/dashboard/Categorias";
 import { Paquetes } from "./pages/dashboard/Paquetes";
 import { DetallePaquete } from "./pages/dashboard/DetallePaquete";
+import { Clientes } from "./pages/dashboard/Clientes";
 
 function App() {
   return (
-    <>
+    <div className="font-poppins">
       <Toaster position="top-right" />
 
       <BrowserRouter>
@@ -19,7 +20,6 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard/categorias" element={<Categorias />} />
-              
 
               <Route
                 path="/dashboard"
@@ -27,7 +27,11 @@ function App() {
               />
 
               <Route path="/dashboard/paquetes" element={<Paquetes />} />
-              <Route path="/dashboard/paquetes/:id" element={<DetallePaquete />} />
+              <Route
+                path="/dashboard/paquetes/:id"
+                element={<DetallePaquete />}
+              />
+              <Route path="/dashboard/clientes" element={<Clientes />} />
             </Route>
           </Route>
 
@@ -42,7 +46,7 @@ function App() {
           />
         </Routes>
       </BrowserRouter>
-    </>
+    </div>
   );
 }
 

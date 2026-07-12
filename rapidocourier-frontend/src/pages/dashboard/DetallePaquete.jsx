@@ -69,151 +69,422 @@ export const DetallePaquete = () => {
     );
   if (!paquete) return null;
 
-  return (
-    <div className="max-w-6xl mx-auto animate-fade-in">
-      {/* Botón de retroceso */}
-      <button
-        onClick={() => navigate("/dashboard/paquetes")}
-        className="flex items-center gap-2 text-gray-500 hover:text-blue-600 mb-6 transition-colors font-medium"
+  const InfoItem = ({ icon, title, value }) => (
+    <div className="flex gap-4">
+      <div
+        className="
+    w-10
+    h-10
+    bg-slate-800
+    text-white
+    rounded
+    flex
+    items-center
+    justify-center
+    "
       >
-        <FaArrowLeft /> Volver a la lista
-      </button>
+        {icon}
+      </div>
 
-      <div className="flex flex-col lg:flex-row gap-6">
-        <div className="flex-[2] space-y-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-            <div className="flex justify-between items-start mb-6 pb-4 border-b border-gray-100">
-              <div>
-                <h1 className="text-2xl font-black text-gray-900 tracking-tight">
-                  {paquete.id}
-                </h1>
-                <p className="text-gray-500 font-medium">
-                  {paquete.descripcion}
-                </p>
-              </div>
-              <span
-                className={`px-4 py-2 rounded-full text-sm font-bold tracking-wide ${
-                  paquete.estado === "ENTREGADO"
-                    ? "bg-green-100 text-green-700"
-                    : paquete.estado === "EN_TRANSITO"
-                      ? "bg-blue-100 text-blue-700"
-                      : paquete.estado === "EN_SUCURSAL_DESTINO"
-                        ? "bg-purple-100 text-purple-700"
-                        : "bg-amber-100 text-amber-700"
-                }`}
+      <div>
+        <p
+          className="
+      text-xs 
+      uppercase 
+      tracking-wide 
+      text-slate-400
+      font-bold
+      "
+        >
+          {title}
+        </p>
+
+        <div
+          className="
+      text-sm
+      text-slate-700
+      mt-1
+      "
+        >
+          {value}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen  p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* REGRESAR */}
+        <button
+          onClick={() => navigate("/dashboard/paquetes")}
+          className="
+        flex items-center gap-2
+        text-sm
+        font-semibold
+        text-gray-600
+        hover:text-blue-700
+        mb-5
+        transition
+        "
+        >
+          <FaArrowLeft />
+          Regresar a paquetes
+        </button>
+
+        <div
+          className="
+        bg-white
+        border
+        border-gray-300
+        shadow-sm
+        overflow-hidden
+        "
+        >
+          {/* CABECERA */}
+          <div
+            className="
+          px-8
+          py-5
+          border-b
+          border-gray-200
+          flex
+          justify-between
+          items-center
+          "
+          >
+            <div>
+              <p
+                className="
+              text-xs
+              uppercase
+              tracking-wide
+              text-gray-400
+              font-semibold
+              "
               >
-                {paquete.estado}
-              </span>
+                Código de paquete
+              </p>
+
+              <h1
+                className="
+              text-2xl
+              font-bold
+              text-gray-800
+              mt-1
+              "
+              >
+                {paquete.id}
+              </h1>
+
+              <p className="text-sm text-gray-500 mt-1">
+                {paquete.descripcion}
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
-                  Ruta
-                </p>
-                <div className="flex items-center gap-2 text-gray-800 font-medium">
-                  <FaMapMarkerAlt className="text-red-500" />{" "}
-                  {paquete.sucursalOrigen} ➔ {paquete.sucursalDestino}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
-                  Detalles de Envío
-                </p>
-                <div className="flex items-center gap-2 text-gray-800 font-medium">
-                  <FaBox className="text-amber-500" /> {paquete.pesoKg} Kg —
-                  Valor: S/ {paquete.valorDeclarado}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
-                  Remitente
-                </p>
-                <div className="flex items-center gap-2 text-gray-800 font-medium">
-                  <FaUser className="text-blue-500" /> DNI:{" "}
-                  {paquete.dniRemitente}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">
-                  Destinatario
-                </p>
-                <div className="flex items-center gap-2 text-gray-800 font-medium">
-                  <FaUser className="text-purple-500" /> DNI:{" "}
-                  {paquete.dniDestinatario}
-                </div>
-              </div>
+            <div
+              className={`
+          px-5 py-3
+          rounded-md
+          font-bold
+          text-sm
+          border
+          ${
+            paquete.estado === "ENTREGADO"
+              ? "bg-green-700 border-green-500 text-white"
+              : paquete.estado === "EN_TRANSITO"
+                ? "bg-blue-700 border-blue-500 text-white"
+                : paquete.estado === "EN_SUCURSAL_DESTINO"
+                  ? "bg-purple-700 border-purple-500 text-white"
+                  : "bg-yellow-700 border-yellow-500 text-white"
+          }
+          `}
+            >
+              {paquete.estado.replaceAll("_", " ")}
             </div>
           </div>
 
-          {paquete.estado !== "ENTREGADO" && (
-            <div className="bg-slate-800 p-6 rounded-2xl shadow-sm text-white">
-              <h3 className="text-lg font-bold mb-4">
-                Actualizar Estado de Envío
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {paquete.estado === "REGISTRADO" && (
-                  <button
-                    onClick={() => cambiarEstado("EN_TRANSITO")}
-                    disabled={isUpdating}
-                    className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 px-5 py-2.5 rounded-lg font-semibold transition-colors disabled:opacity-50"
+          <div className="p-8 grid lg:grid-cols-3 gap-8">
+            {/* INFORMACION */}
+
+            <div className="lg:col-span-2 space-y-6">
+              <section
+                className="
+              border
+              border-gray-300
+              bg-white
+              "
+              >
+                <header
+                  className="
+                px-5
+                py-3
+                border-b
+                border-gray-200
+                font-semibold
+                text-gray-700
+                "
+                >
+                  Información del envío
+                </header>
+
+                <div
+                  className="
+                grid
+                md:grid-cols-2
+                gap-8
+                p-6
+                "
+                >
+                  <InfoItem
+                    icon={<FaMapMarkerAlt />}
+                    title="Ruta"
+                    value={`${paquete.sucursalOrigen} → ${paquete.sucursalDestino}`}
+                  />
+
+                  <InfoItem
+                    icon={<FaBox />}
+                    title="Carga"
+                    value={`${paquete.pesoKg} Kg | Valor S/ ${paquete.valorDeclarado}`}
+                  />
+
+                  <InfoItem
+                    icon={<FaUser />}
+                    title="Remitente"
+                    value={
+                      <>
+                        <span className="font-semibold">
+                          {paquete.nombreRemitente}
+                        </span>
+                        <br />
+                        DNI: {paquete.dniRemitente}
+                      </>
+                    }
+                  />
+
+                  <InfoItem
+                    icon={<FaUser />}
+                    title="Destinatario"
+                    value={
+                      <>
+                        <span className="font-semibold">
+                          {paquete.nombreDestinatario}
+                        </span>
+                        <br />
+                        DNI: {paquete.dniDestinatario}
+                      </>
+                    }
+                  />
+                </div>
+              </section>
+
+              {/* ACTUALIZAR ESTADO */}
+
+              {paquete.estado !== "ENTREGADO" && (
+                <section
+                  className="
+                border
+                border-gray-300
+                bg-white
+                "
+                >
+                  <header
+                    className="
+                  px-5
+                  py-3
+                  border-b
+                  border-gray-200
+                  font-semibold
+                  text-gray-700
+                  "
                   >
-                    <FaTruck /> Marcar En Tránsito
-                  </button>
-                )}
-                {paquete.estado === "EN_TRANSITO" && (
-                  <button
-                    onClick={() => cambiarEstado("EN_SUCURSAL_DESTINO")}
-                    disabled={isUpdating}
-                    className="flex items-center gap-2 bg-purple-500 hover:bg-purple-600 px-5 py-2.5 rounded-lg font-semibold transition-colors disabled:opacity-50"
+                    Control operativo
+                  </header>
+
+                  <div
+                    className="
+                  p-6
+                  grid
+                  md:grid-cols-2
+                  gap-6
+                  "
                   >
-                    <FaMapMarkerAlt /> Llegó a Destino
-                  </button>
-                )}
-                {paquete.estado === "EN_SUCURSAL_DESTINO" && (
-                  <button
-                    onClick={() => cambiarEstado("ENTREGADO")}
-                    disabled={isUpdating}
-                    className="flex items-center gap-2 bg-green-500 hover:bg-green-600 px-5 py-2.5 rounded-lg font-semibold transition-colors disabled:opacity-50"
-                  >
-                    <FaCheckCircle /> Marcar Entregado
-                  </button>
-                )}
-              </div>
+                    <div>
+                      <label
+                        className="
+                      block
+                      text-xs
+                      uppercase
+                      font-bold
+                      text-gray-500
+                      mb-2
+                      "
+                      >
+                        Estado actual
+                      </label>
+
+                      <div
+                        className="
+                      border
+                      border-gray-300
+                      bg-gray-50
+                      px-4
+                      py-3
+                      text-sm
+                      font-semibold
+                      text-gray-700
+                      "
+                      >
+                        {paquete.estado.replaceAll("_", " ")}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        className="
+                      block
+                      text-xs
+                      uppercase
+                      font-bold
+                      text-gray-500
+                      mb-2
+                      "
+                      >
+                        Nuevo estado
+                      </label>
+
+                      <select
+                        disabled={isUpdating}
+                        defaultValue=""
+                        onChange={(e) => {
+                          if (e.target.value) cambiarEstado(e.target.value);
+                        }}
+                        className="
+                      w-full
+                      border
+                      border-gray-300
+                      px-4
+                      py-3
+                      text-sm
+                      bg-white
+                      outline-none
+                      focus:border-blue-600
+                      "
+                      >
+                        <option value="">Seleccionar estado</option>
+
+                        {paquete.estado === "REGISTRADO" && (
+                          <option value="EN_TRANSITO">En tránsito</option>
+                        )}
+
+                        {paquete.estado === "EN_TRANSITO" && (
+                          <option value="EN_SUCURSAL_DESTINO">
+                            En sucursal destino
+                          </option>
+                        )}
+
+                        {paquete.estado === "EN_SUCURSAL_DESTINO" && (
+                          <option value="ENTREGADO">Entregado</option>
+                        )}
+                      </select>
+                    </div>
+                  </div>
+                </section>
+              )}
             </div>
-          )}
-        </div>
-        <div className="flex-1 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-          <h3 className="text-lg font-bold text-gray-800 mb-6 border-b border-gray-100 pb-2">
-            Historial de Movimientos
-          </h3>
 
-          <div className="relative border-l-2 border-gray-100 ml-3 space-y-8">
-            {historial.map((evento, index) => (
-              <div key={evento.id || index} className="relative pl-6">
-                {/* Punto en la línea */}
-                <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-100 border-2 border-blue-500"></div>
+            {/* HISTORIAL */}
 
-                <h4 className="font-bold text-gray-800 text-sm">
-                  {evento.estado}
-                </h4>
-                <p className="text-xs text-gray-500 mt-1">
-                  Registrado por: {evento.usuario}
-                </p>
-                <p className="text-xs text-gray-400 mt-1">
-                  {new Date(evento.fechaHora).toLocaleString("es-PE", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  })}
-                </p>
+            <aside
+              className="
+            border
+            border-gray-300
+            bg-white
+            "
+            >
+              <header
+                className="
+              px-5
+              py-3
+              border-b
+              border-gray-200
+              font-semibold
+              text-gray-700
+              "
+              >
+                Historial del paquete
+              </header>
+
+              <div className="p-6">
+                <div
+                  className="
+                border-l
+                border-gray-300
+                space-y-8
+                "
+                >
+                  {historial.map((evento, index) => (
+                    <div
+                      key={evento.id || index}
+                      className="
+                      relative
+                      pl-6
+                      "
+                    >
+                      <div
+                        className="
+                        absolute
+                        -left-[5px]
+                        top-1
+                        w-2.5
+                        h-2.5
+                        rounded-full
+                        bg-blue-700
+                        "
+                      />
+
+                      <p
+                        className="
+                        text-sm
+                        font-semibold
+                        text-gray-800
+                        "
+                      >
+                        {evento.estado}
+                      </p>
+
+                      <p
+                        className="
+                        text-xs
+                        text-gray-500
+                        mt-1
+                        "
+                      >
+                        Usuario: {evento.usuario}
+                      </p>
+
+                      <p
+                        className="
+                        text-xs
+                        text-gray-400
+                        mt-1
+                        "
+                      >
+                        {evento.fechaCambio
+                          ? new Date(evento.fechaCambio).toLocaleString("es-PE")
+                          : "-"}
+                      </p>
+                    </div>
+                  ))}
+
+                  {historial.length === 0 && (
+                    <p className="text-sm text-gray-500">
+                      Sin movimientos registrados
+                    </p>
+                  )}
+                </div>
               </div>
-            ))}
-
-            {historial.length === 0 && (
-              <p className="text-sm text-gray-500 pl-4">
-                No hay historial registrado.
-              </p>
-            )}
+            </aside>
           </div>
         </div>
       </div>
