@@ -5,6 +5,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { DashboardLayout } from "./components/DashboardLayout";
 import { Categorias } from "./pages/dashboard/Categorias";
 import { Paquetes } from "./pages/dashboard/Paquetes";
+import { DetallePaquete } from "./pages/dashboard/DetallePaquete";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
               />
 
               <Route path="/dashboard/paquetes" element={<Paquetes />} />
+              <Route path="/dashboard/paquetes/:id" element={<DetallePaquete />} />
             </Route>
           </Route>
 

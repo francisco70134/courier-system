@@ -3,8 +3,10 @@ import { useFetch } from "../../hooks/useFetch";
 import { FaSearch, FaBoxOpen, FaUser, FaFilter } from "react-icons/fa";
 import { Modal } from "../../components/Modal";
 import { FormularioPaquete } from "../../components/FormularioPaquete";
+import { useNavigate } from 'react-router-dom';
 
 export const Paquetes = () => {
+  const navigate = useNavigate();
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
   const [filtroSucursal, setFiltroSucursal] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("");
@@ -197,10 +199,11 @@ export const Paquetes = () => {
                 </tr>
               ) : (
                 paquetes.map((paquete) => (
-                  <tr
-                    key={paquete.id}
-                    className="hover:bg-gray-50 transition-colors group cursor-pointer"
-                  >
+                 <tr 
+                    key={paquete.id} 
+                    onClick={() => navigate(`/dashboard/paquetes/${paquete.id}`)}
+                    className="hover:bg-blue-50 transition-colors group cursor-pointer"
+                >
                     <td className="px-6 py-4 font-mono text-sm text-blue-600 font-bold">
                       {paquete.id}
                     </td>
