@@ -37,55 +37,234 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full bg-white p-8 rounded-xl shadow-lg border border-gray-100">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">
-          Courier System
-        </h2>
+    <div
+      className="
+    min-h-screen
+    flex
+    items-center
+    justify-center
+    bg-gray-100
+    px-4
+    "
+    >
+      <div
+        className="
+      w-full
+      max-w-md
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-md text-sm text-center">
-            {error}
-          </div>
-        )}
+      bg-white
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Correo Electrónico
-            </label>
-            <input
-              type="email"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-              placeholder="ejemplo@correo.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
+      border
+      border-gray-300
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Contraseña
-            </label>
-            <input
-              type="password"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+      shadow-sm
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      "
+      >
+        {/* CABECERA */}
+
+        <div
+          className="
+        bg-slate-900
+
+        px-8
+        py-6
+
+        text-center
+
+        border-b
+        border-slate-700
+
+        "
+        >
+          <img
+            src="/images/rapidoCourierLogo.png"
+            alt="Courier System"
+            className="
+          h-20
+          mx-auto
+          object-contain
+          mb-3
+          "
+          />
+        </div>
+
+        {/* FORMULARIO */}
+
+        <div className="p-8">
+          {error && (
+            <div
+              className="
+            mb-5
+
+            border
+            border-red-300
+
+            bg-red-50
+
+            text-red-700
+
+            px-4
+            py-3
+
+            text-sm
+
+            "
+            >
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* EMAIL */}
+
+            <div>
+              <label
+                className="
+              block
+
+              text-xs
+
+              uppercase
+
+              font-bold
+
+              text-gray-600
+
+              mb-2
+              "
+              >
+                Correo electrónico
+              </label>
+
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="usuario@correo.com"
+                className="
+              w-full
+
+              border
+              border-gray-300
+
+              bg-white
+
+              px-4
+              py-3
+
+              text-sm
+
+              outline-none
+
+              focus:border-blue-700
+
+              "
+              />
+            </div>
+
+            {/* PASSWORD */}
+
+            <div>
+              <label
+                className="
+              block
+
+              text-xs
+
+              uppercase
+
+              font-bold
+
+              text-gray-600
+
+              mb-2
+              "
+              >
+                Contraseña
+              </label>
+
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Ingrese su contraseña"
+                className="
+              w-full
+
+              border
+              border-gray-300
+
+              bg-white
+
+              px-4
+              py-3
+
+              text-sm
+
+              outline-none
+
+              focus:border-blue-700
+
+              "
+              />
+            </div>
+
+            {/* BOTON */}
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="
+            w-full
+
+            bg-blue-700
+
+            hover:bg-blue-800
+
+            text-white
+
+            py-3
+
+            text-sm
+
+            font-bold
+
+            transition
+
+            disabled:opacity-50
+
+            "
+            >
+              {isLoading ? "Validando acceso..." : "Ingresar al sistema"}
+            </button>
+          </form>
+
+          <div
+            className="
+          mt-8
+
+          pt-5
+
+          border-t
+
+          border-gray-200
+
+          text-center
+          "
           >
-            {isLoading ? "Iniciando sesión..." : "Ingresar"}
-          </button>
-        </form>
+            <p
+              className="
+            text-xs
+            text-gray-500
+            "
+            >
+              Acceso restringido a personal autorizado
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
