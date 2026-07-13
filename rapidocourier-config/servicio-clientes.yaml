@@ -26,4 +26,4 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
 
 reniec:
-  token: TU_TOKEN_RENIEC
+  token: sk_6816.vy96m5njvgdbN664my0O1aTBEPxOwoj9

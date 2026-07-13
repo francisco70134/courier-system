@@ -23,4 +23,4 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 reniec:
-  token: "TOKEN_TEMPORAL_RENIEC"
+  token: "sk_6816.vy96m5njvgdbN664my0O1aTBEPxOwoj9"

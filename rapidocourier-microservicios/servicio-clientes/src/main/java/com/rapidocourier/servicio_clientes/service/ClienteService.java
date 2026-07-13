@@ -46,12 +46,16 @@ public class ClienteService {
                     "Bearer " + reniecToken
             );
         } catch (FeignException ex) {
+            System.err.println("ERROR RENIEC: Código " + ex.status());
+            System.err.println("MENSAJE RENIEC: " + ex.contentUTF8());
             reniecResponse = new ReniecResponse(
                     "Cliente",
                     "Demo",
                     request.getDni()
             );
         }
+
+        System.out.println("TOKEN = " + reniecToken);
 
         ClienteEntity cliente = new ClienteEntity();
         cliente.setDni(request.getDni());
@@ -92,4 +96,6 @@ public class ClienteService {
                 cliente.getTelefono()
         );
     }
+
+
 }

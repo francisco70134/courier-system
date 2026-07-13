@@ -11,4 +11,5 @@ public interface ClienteRepository extends JpaRepository<ClienteEntity, UUID> {
     Optional<ClienteEntity> findByDni(String dni);
 
     boolean existsByEmail(String email);
+    boolean existsByDni(String dni);
 }
